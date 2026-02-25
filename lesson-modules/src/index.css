@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* Phase 4: Visual Overhaul Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.05); }
+}
+@keyframes expandIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-fadeIn { animation: fadeIn 0.35s ease-out forwards; }
+.animate-slideUp { animation: slideUp 0.4s ease-out forwards; }
+.animate-pulseGlow { animation: pulseGlow 3s ease-in-out infinite; }
+.animate-expandIn { animation: expandIn 0.3s ease-out forwards; }
+
+/* Visual Variety: Inspired by Relationships repo */
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  80% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-popIn { animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-ticker { animation: ticker 22s linear infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes pulseNeon {
+  0%, 100% { box-shadow: 0 0 8px var(--neon-color, rgba(59,130,246,0.2)); }
+  50% { box-shadow: 0 0 20px var(--neon-color, rgba(59,130,246,0.45)); }
+}
+.animate-pulseNeon { animation: pulseNeon 2.5s infinite; }
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float { animation: gentleFloat 4s ease-in-out infinite; }
+
+/* Glassmorphism panels */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  backdrop-filter: blur(12px);
+}
+
+/* Subtle background patterns */
+.bg-grid-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.bg-radial-glow {
+  background: radial-gradient(ellipse at 20% 20%, rgba(59,130,246,0.06), transparent 50%),
+              radial-gradient(ellipse at 80% 80%, rgba(168,85,247,0.04), transparent 50%);
+}
+
+/* 3D card flip support */
+.perspective-1000 { perspective: 1000px; }
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; }
+.rotate-y-180 { transform: rotateY(180deg); }
+
+/* Neon text glow */
+.neon-text { text-shadow: 0 0 6px currentColor, 0 0 12px currentColor; }
+
+/* Accent scrollbar (themed) */
+.custom-scrollbar-accent::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar-accent::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+.custom-scrollbar-accent::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.4); border-radius: 3px; }
+.custom-scrollbar-accent::-webkit-scrollbar-thumb:hover { background: rgba(59, 130, 246, 0.7); }
